@@ -1,0 +1,286 @@
+:root {
+  --primary: #0056b3;
+  --secondary: #f0f2f5;
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--secondary);
+  color: var(--text-dark);
+}
+
+.navbar {
+  background-color: var(--primary);
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.logo { font-size: 1.5rem; font-weight: bold; }
+
+.main-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Секція пошуку */
+.search-section {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  margin-bottom: 2rem;
+}
+.search-section h1 { margin-top: 0; font-size: 1.5rem; color: var(--primary); }
+
+.search-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.route-inputs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.arrow-icon { color: var(--text-light); }
+
+.search-input {
+  flex: 1;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--primary); }
+
+@media (min-width: 768px) {
+  .search-filters { flex-direction: row; }
+}
+
+/* Список потягів */
+.results-section h2 { font-size: 1.2rem; margin-bottom: 1rem; }
+
+.train-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.train-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.train-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.train-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.8rem;
+  margin-bottom: 1rem;
+}
+.train-number { font-weight: bold; font-size: 1.2rem; color: var(--primary); }
+.train-type { color: var(--text-light); font-size: 0.9rem; }
+
+.train-route-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.station { display: flex; flex-direction: column; }
+.station.text-right { text-align: right; }
+.time { font-size: 1.5rem; font-weight: bold; }
+.city { font-weight: 500; margin: 0.3rem 0; }
+.date { font-size: 0.85rem; color: var(--text-light); }
+
+.duration-line {
+  flex: 1;
+  margin: 0 2rem;
+  text-align: center;
+  position: relative;
+}
+.duration-text { font-size: 0.85rem; color: var(--text-light); background: white; padding: 0 10px; position: relative; z-index: 1;}
+.line {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 2px;
+  background-color: var(--border);
+  z-index: 0;
+}
+
+.train-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.price { font-size: 1.2rem; font-weight: bold; }
+
+.btn-book {
+  background-color: var(--primary);
+  color: white;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+.btn-book:hover { opacity: 0.9; }
+
+.empty-state { text-align: center; padding: 3rem; color: var(--text-light); background: white; border-radius: 12px; }
+
+/* --- СТИЛІ ДЛЯ ЛАБОРАТОРНОЇ РОБОТИ 10 --- */
+.booking-page {
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.btn-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.train-summary-panel {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.train-summary-panel h2 { margin: 0 0 0.5rem 0; color: var(--primary); }
+.train-summary-panel p { margin: 0; color: var(--text-light); }
+
+.booking-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .booking-layout { flex-direction: row; align-items: flex-start; }
+  .left-column { flex: 2; }
+  .right-column { flex: 1; position: sticky; top: 20px; }
+}
+
+/* Вагони */
+.wagon-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.wagon-btn {
+  padding: 0.6rem 1.2rem;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-weight: bold;
+}
+.wagon-btn.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Легенда */
+.legend {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+.sample { width: 18px; height: 18px; border-radius: 4px; display: inline-block; }
+
+/* Індикація кольорів */
+.sample.free, .seat.free { background-color: #28a745; color: white; } /* Зелений */
+.sample.selected, .seat.selected { background-color: #007bff; color: white; } /* Синій */
+.sample.booked, .seat.booked { background-color: #dc3545; color: white; cursor: not-allowed; opacity: 0.7; } /* Червоний */
+
+/* Корпус вагона та сітка місць */
+.wagon-body {
+  background: #e9ecef;
+  border: 4px solid #6c757d;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  max-width: 600px;
+}
+
+.seats-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.8rem;
+}
+
+.seat {
+  height: 45px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.seat:hover:not(:disabled) { transform: scale(1.1); }
+
+/* Форма замовлення */
+.booking-form {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.booking-form h3 { margin-top: 0; margin-bottom: 1.5rem; }
+
+.error-text { color: #dc3545; font-size: 0.85rem; margin-top: 0.25rem; }
+
+.btn-confirm {
+  width: 100%;
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+.btn-confirm:disabled { background: #9ca3af; cursor: not-allowed; }
+
+/* Спливаюче сповіщення про успіх */
+.toast-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #28a745;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 1000;
+  font-weight: 500;
+  animation: slideInRight 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
